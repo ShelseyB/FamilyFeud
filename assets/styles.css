@@ -1,6 +1,11 @@
+body {
+  margin: 0;
+}
+
 #main {
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   background-color: rgb(155, 44, 44);
   color: white;
   font-family: fantasy;
@@ -8,17 +13,15 @@
 
 #home {
   width: 100%;
-  height: 100%;
-  background: url("./Christmas Feud Holiday Marquee Logo.png") no-repeat center
-    center fixed;
+  min-height: 100vh;
+  min-height: 100svh;
+  --home-art: url("./Christmas Feud Holiday Marquee Logo.png");
+  background: var(--home-art) no-repeat center center fixed;
 
   display: flex;
   justify-content: center;
   align-items: flex-end;
 
-  -webkit-background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
   background-size: cover;
 }
 
@@ -75,6 +78,8 @@ div#question,
   font-size: 2.5rem;
   /* width: 45vw; */
   justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
   cursor: pointer;
   /* height: 3rem; */
   padding: 0.5rem;
@@ -83,6 +88,15 @@ div#question,
   font-family: "Mountains of Christmas", cursive;
   flex: 0 0 calc(50% - 6px);
   box-sizing: border-box;
+}
+
+.answer {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.num-pts {
+  flex-shrink: 0;
 }
 
 .answer-box.not-answered {
@@ -95,7 +109,6 @@ div#question,
 }
 
 div#answers {
-  max-height: 20rem;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -105,4 +118,89 @@ div#answers {
 #next-btn,
 #end-btn {
   margin-top: 1em;
+}
+
+@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
+  #home,
+  #question-page,
+  #end-page {
+    box-sizing: border-box;
+    padding: clamp(0.75rem, 4vw, 1.5rem);
+  }
+
+  #home {
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    background: none;
+  }
+
+  #home::before {
+    content: "";
+    width: min(100%, 100vh, 40rem);
+    width: min(100%, 100svh, 40rem);
+    aspect-ratio: 2 / 1;
+    background: var(--home-art) no-repeat center / contain;
+  }
+
+  div#start-game {
+    margin: 0;
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+  }
+
+  #end-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  div#question,
+  #thanks {
+    margin-bottom: 1rem;
+    font-size: clamp(1.75rem, 6vw, 2.75rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  div#answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 42rem);
+    gap: 0.5rem;
+  }
+
+  .answer-box,
+  .btn {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    font-size: clamp(1.125rem, 3.8vw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  div#btn-div {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .btn {
+    justify-content: center;
+    margin-bottom: 0;
+    text-align: center;
+  }
+
+  #next-btn,
+  #end-btn {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  div#answers {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
