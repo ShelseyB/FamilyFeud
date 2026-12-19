@@ -1,96 +1,108 @@
 #main {
-    width: 100%;
-    height: 100%;
-    background-color: rgb(1, 2, 82);
-    color: white;
-    font-family: fantasy;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(155, 44, 44);
+  color: white;
+  font-family: fantasy;
 }
 
 #home {
-    width: 100%;
-    height: 100%;
-    background: url("./familyfeud-logo-baby-edition.png") no-repeat center center fixed;
-    
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  background: url("./Christmas Feud Holiday Marquee Logo.png") no-repeat center
+    center fixed;
 
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
 }
 
 .btn {
-    background-color: white;
-    padding: 1rem;
-    border-radius: 10px;
-    border: rgb(224, 183, 47) .25rem solid;
-    font-size: 1.25rem;
-    font-family: fantasy;
-    cursor: pointer;
-    color: rgb(1, 2, 82);
-    margin-bottom: .5rem;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 10px;
+  border: rgb(20, 113, 42) 0.25rem solid;
+  font-size: 2rem;
+  /* font-family: "Fredoka", sans-serif; */
+  font-family: "Mountains of Christmas", cursive;
+  cursor: pointer;
+  color: black;
+  margin-bottom: 0.5rem;
 }
 
 div#btn-div {
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
 }
 
 div#start-game {
-    margin-bottom: 7rem;
-    background-color: white;
-    padding: 1rem;
-    border-radius: 10px;
-    border: rgb(224, 183, 47) .25rem solid;
-    font-size: 1.25rem;
-    font-family: fantasy;
-    cursor: pointer;
-    color: rgb(1, 2, 82);
+  margin-bottom: 7rem;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 10px;
+  border: rgb(20, 113, 42) 0.25rem solid;
+  font-size: 4rem;
+  /* font-family: "Fredoka", sans-serif; */
+  font-family: "Mountains of Christmas", cursive;
+  cursor: pointer;
+  color: black;
 }
 
 #question-page {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-div#question, #thanks {
-    font-size: 5rem;
-    text-align: center;
+div#question,
+#thanks {
+  font-size: 5rem;
+  text-align: center;
+  font-family: "Mountains of Christmas", cursive;
 }
 
 .answer-box {
-    display: flex;
-    flex-direction: row;
-    color: white;
-    font-size: 2.5rem;
-    width: 45vw;
-    justify-content: space-between;
-    cursor: pointer;
-    height: 3rem;
-    padding: .5rem;
-    border: rgb(224, 183, 47) .25rem solid;
-    border-radius: 11px;
+  display: flex;
+  flex-direction: row;
+  color: white;
+  font-size: 2.5rem;
+  /* width: 45vw; */
+  justify-content: space-between;
+  cursor: pointer;
+  /* height: 3rem; */
+  padding: 0.5rem;
+  border: rgb(20, 113, 42) 0.25rem solid;
+  border-radius: 11px;
+  font-family: "Mountains of Christmas", cursive;
+  flex: 0 0 calc(50% - 6px);
+  box-sizing: border-box;
 }
 
 .answer-box.not-answered {
-    justify-content: center;
+  justify-content: center;
 }
 
 .not-answered .answer {
-    /* visibility: hidden; */
-    display: none;
+  /* visibility: hidden; */
+  display: none;
 }
 
-
 div#answers {
-    max-height: 20rem;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    width: 90vw;
+  max-height: 20rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 90vw;
+}
+
+#next-btn,
+#end-btn {
+  margin-top: 1em;
 }
