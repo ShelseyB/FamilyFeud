@@ -1,19 +1,17 @@
-
-
 let createQuestionPage = (questObj, showNext) => {
+  let ansObj = questObj.a;
+  let quest = questObj.q;
+  console.log(quest, ansObj);
+  if (ansObj.length > 10) ansObj = ansObj.slice(0, 10);
 
-    let ansObj = questObj.a;
-    let quest = questObj.q;
-    console.log(quest, ansObj);
-    if (ansObj.length > 8) ansObj = ansObj.slice(0, 8);
-
-    return `
+  return `
     <div id="question-page">
         <div id="question">
             ${quest}
         </div>
         <div id="answers">
-            ${ansObj.map(obj => {
+            ${ansObj
+              .map((obj) => {
                 return `
                     <div class="answer-box not-answered">
                         <div class="answer">
@@ -23,21 +21,23 @@ let createQuestionPage = (questObj, showNext) => {
                             ${obj.num}
                         </div>
                     </div>
-                `
-            }).join("")}
+                `;
+              })
+              .join("")}
         </div>
         <div id="btn-div">
             <div id="end-btn" class="btn">
                 End Game
             </div>
             ${
-                showNext ? 
-                `
+              showNext
+                ? `
             <div id="next-btn" class="btn">
                 Next Question
-            </div>` : ""
+            </div>`
+                : ""
             }
         </div>
     </div>
     `;
-}
+};
